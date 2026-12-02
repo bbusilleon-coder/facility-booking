@@ -73,11 +73,12 @@ export default function AdminCalendarPage() {
 
         const calendarEvents = (json.reservations || []).map((r: Reservation) => ({
           id: r.id,
-          title: `${r.facility?.name || "시설"} - ${r.purpose}`,
+          title: `${r.status === "pending" ? "❗ 승인대기 · " : ""}${r.facility?.name || "시설"} - ${r.purpose}`,
           start: r.start_at,
           end: r.end_at,
           backgroundColor: r.status === "pending" ? statusColors.pending : facilityColorMap[r.facility_id] || "#3b82f6",
           borderColor: r.status === "pending" ? statusColors.pending : facilityColorMap[r.facility_id] || "#3b82f6",
+          textColor: r.status === "pending" ? "#422006" : "#ffffff",
           extendedProps: r,
         }));
 
@@ -158,7 +159,7 @@ export default function AdminCalendarPage() {
         ))}
         <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12 }}>
           <span style={{ width: 12, height: 12, borderRadius: 3, background: "#eab308" }} />
-          승인대기
+          ❗ 승인대기
         </span>
       </div>
 
@@ -259,7 +260,7 @@ export default function AdminCalendarPage() {
                   background: selectedEvent.status === "approved" ? "#22c55e22" : "#eab30822",
                   color: selectedEvent.status === "approved" ? "#22c55e" : "#eab308",
                 }}>
-                  {selectedEvent.status === "approved" ? "승인됨" : "승인대기"}
+                  {selectedEvent.status === "approved" ? "승인됨" : "❗ 승인대기"}
                 </span>
               </div>
             </div>
