@@ -183,7 +183,7 @@ export default function AdminCalendarPage() {
         
         <FullCalendar
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-          initialView="timeGridWeek"
+          initialView="dayGridMonth"
           headerToolbar={headerToolbar}
           height="auto"
           locale="ko"
