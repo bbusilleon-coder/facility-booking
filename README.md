@@ -274,3 +274,13 @@ src/
 ---
 
 Copyrightⓒ bbusilleon 2026. All Rights Reserved.
+
+## 빌드 경고 검증
+
+사용하지 않는 `@supabase/auth-helpers-nextjs` 의존성을 제거했습니다. 브라우저 클라이언트는 기존 `@supabase/ssr`를 그대로 사용하며 로그인 API와 세션 처리 코드는 변경하지 않습니다.
+
+`vercel.json`의 설치·빌드 명령은 `scripts/vercel-npm.mjs`로 npm을 실행합니다. 빌드 환경에 `npm_config_cache_dir`가 전달되면 지원되는 `npm_config_cache`로 변환하며, 이미 명시된 캐시 경로가 있으면 그 값을 우선합니다. 환경변수 값은 로그에 출력하지 않습니다.
+
+`package.json`의 `allowScripts`는 검토한 `sharp@0.34.5`와 `unrs-resolver@1.11.1`만 허용합니다. 잠금 버전을 올릴 때에는 설치 스크립트를 다시 검토하고 허용 버전도 갱신합니다.
+
+`npm test`는 로컬 모의 Supabase 서버를 이용해 실제 관리자 API의 비밀번호 거절, 로그인, 일반 세션 갱신·만료, 자동 로그인 유지, 로그아웃과 세션 저장 실패를 검사합니다. 운영 DB·실제 계정·메일은 사용하지 않습니다. `npm run build`로 TypeScript와 전체 경로 빌드를 확인합니다.

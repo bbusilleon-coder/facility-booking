@@ -1,3 +1,7 @@
 {
-  "regions": ["icn1"]
+  "regions": [
+    "icn1"
+  ],
+  "installCommand": "node scripts/vercel-npm.mjs install",
+  "buildCommand": "node scripts/vercel-npm.mjs build"
 }
